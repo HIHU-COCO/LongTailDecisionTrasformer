@@ -19,6 +19,13 @@ from run_my_dt_atari import (
 
 
 class RunMyDTAtariTest(unittest.TestCase):
+    def test_rollout_runtime_dependencies_are_packaged(self) -> None:
+        from atari_dt.config import MAX_EPISODE_STEPS
+        from atari_dt.environment import make_vector_evaluation_env
+
+        self.assertGreater(MAX_EPISODE_STEPS, 0)
+        self.assertTrue(callable(make_vector_evaluation_env))
+
     def test_metric_axis_uses_local_data_range(self) -> None:
         lower, upper = metric_axis_limits([0.40, 0.45, 0.50], [0.01, 0.01, 0.01])
 
