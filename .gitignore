@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Local datasets and generated experiment artifacts.
+data/
+my_results/
+*.hdf5
+*.pt

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 1. 默认执行完整协议；STAGE 可设为 train、diagnose、rollout、summarize 或 plot。
+# 1. 默认执行完整协议；路径可通过环境变量覆盖，便于在不同机器运行。
 stage="${STAGE:-all}"
+data_dir="${DATA_DIR:-../../data/atari}"
+output_dir="${OUTPUT_DIR:-./my_results}"
 arguments=(
     --stage "${stage}"
     --games breakout qbert pong seaquest
@@ -11,8 +13,8 @@ arguments=(
     --epochs 5
     --eval_episodes 10
     --num_workers "${NUM_WORKERS:-4}"
-    --data_dir_prefix ../../data/atari
-    --output_dir ./my_results
+    --data_dir_prefix "${data_dir}"
+    --output_dir "${output_dir}"
 )
 
 # 2. 协议变化会自动清旧结果；CLEAN_RESULTS=1 可手动从头重跑同一协议。
